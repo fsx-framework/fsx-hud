@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- One page: the display (#hud), the status icons (#needs), the cinematic
+     bars, the settings menu (#panel) and Edit Mode (#editor). -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>fsx_hud</title>
+  <link rel="stylesheet" href="https://cfx-nui-fsx_lib/modules/style/kit/kit.css">
+  <link rel="stylesheet" href="./css/hud.css">
+  <link rel="stylesheet" href="./css/dials.css">
+  <link rel="stylesheet" href="./css/needs.css">
+  <link rel="stylesheet" href="./css/menu.css">
+  <link rel="stylesheet" href="./css/editor.css">
+  <script type="importmap">
+    { "imports": { "fsx-lib/": "https://cfx-nui-fsx_lib/modules/style/kit/" } }
+  </script>
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <div id="bars" class="bars" aria-hidden="true"><i></i><i></i></div>
+  <div id="hud" class="hud" hidden>
+    <aside id="info" class="info" aria-label="Server and money"></aside>
+    <div id="map" class="map" hidden></div>
+    <section id="compass" class="compass" aria-label="Compass" hidden>
+      <div class="window"><div id="strip" class="strip"></div></div>
+      <span id="bearing" class="now"></span>
+    </section>
+    <section id="place" class="place" aria-label="Location" hidden>
+      <span id="point" class="point"></span>
+      <span class="where">
+        <span id="street" class="street"></span>
+        <span class="near"><span id="zone" class="zone"></span><span id="way"></span><span id="postal"></span></span>
+      </span>
+    </section>
+    <section id="weapon" class="weapon" aria-label="Weapon" hidden>
+      <img id="weapon-icon" class="weapon-icon" alt="">
+      <span class="weapon-text">
+        <strong id="weapon-name"></strong><span id="weapon-rounds" class="rounds"></span>
+        <span id="weapon-condition" class="condition" hidden><i></i></span>
+      </span>
+    </section>
+    <section id="vehicle" class="vehicle" aria-label="Vehicle" hidden>
+      <div id="dial-slot"></div>
+      <div id="flight" class="flight" hidden>
+        <span><span id="altitude-word" class="muted"></span> <span id="altitude"></span></span>
+        <span><span id="heading-word" class="muted"></span> <span id="heading"></span></span>
+      </div>
+      <div id="nitro" class="nitro" data-icon="nitro" hidden><span class="bar"><i id="nitro-level"></i></span></div>
+      <div id="lamps" class="lamps">
+        <span id="signal-left" class="lamp signal" data-icon="signal-left"></span>
+        <span id="hazard" class="lamp signal" data-icon="hazard"></span>
+        <span id="high" class="lamp" data-icon="beam-high"></span>
+        <span id="low" class="lamp" data-icon="beam-low"></span>
+        <span id="cruise" class="lamp" data-icon="cruise" hidden></span>
+        <span id="belt" class="lamp" data-icon="belt" hidden></span>
+        <span id="harness" class="lamp on" data-icon="harness" hidden></span>
+        <span id="wheels" class="lamp" data-icon="wheels" hidden></span>
+        <span id="locked" class="lamp on" data-icon="lock" hidden></span>
+        <span id="signal-right" class="lamp signal" data-icon="signal-right"></span>
+      </div>
+    </section>
+  </div>
+  <aside id="needs" class="needs" aria-label="Status" hidden></aside>
+  <section id="panel" class="panel" role="dialog" aria-labelledby="title" hidden>
+    <header class="head">
+      <div class="names">
+        <h1 id="title"></h1>
+        <p id="hint" class="muted"></p>
+      </div>
+      <input id="search" class="field" type="search" maxlength="50" autocomplete="off" spellcheck="false">
+      <button id="close" class="close" type="button"></button>
+    </header>
+    <nav id="tabs" class="tabs"></nav>
+    <div id="body" class="body"></div>
+    <footer class="foot">
+      <button id="edit" class="strong" type="button"></button>
+      <span id="saved" class="muted" role="status" aria-live="polite"></span>
+      <button id="reset-all" class="quiet" type="button"></button>
+    </footer>
+  </section>
+  <div id="editor" class="editor" hidden>
+    <div id="grid" class="grid"></div>
+    <div id="zones" class="zones" hidden><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="middle across"></div>
+    <div class="middle down"></div>
+    <div id="safe" class="safe"></div>
+    <div id="guide-x" class="guide across" hidden></div>
+    <div id="guide-y" class="guide down" hidden></div>
+    <svg id="liquid" class="liquid" aria-hidden="true"></svg>
+    <div id="boxes"></div>
+    <section id="tools" class="tools" role="dialog" aria-labelledby="edit-title">
+      <header id="tools-head">
+        <h2 id="edit-title"></h2>
+        <p id="edit-help"></p>
+      </header>
+      <div id="edit-switches" class="switches"></div>
+      <div class="pair">
+        <button id="undo" type="button"></button>
+        <button id="redo" type="button"></button>
+      </div>
+      <button id="edit-done" class="finish" type="button"></button>
+      <div class="links">
+        <button id="edit-reset" class="link" type="button"></button>
+        <button id="edit-discard" class="link" type="button"></button>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

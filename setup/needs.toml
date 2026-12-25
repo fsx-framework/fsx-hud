@@ -1,0 +1,31 @@
+# SPDX-License-Identifier: Apache-2.0
+# Hunger, thirst and stress for the core. Copy this into your fsx.toml, below
+# everything else, and change what you like. A status may be in fsx.toml only
+# once: leave out those you have already. "status" must be in the list
+# `modules` at the top of fsx.toml.
+#
+#   max              the most points there are
+#   start            the points of a new character, `max` without it
+#   decay_per_hour   points that go away in an hour of play
+#
+# What happens when they run low, and how stress builds up, is set in
+# settings.cfg. docs/needs.md lists both.
+
+# From full to empty in 10 hours of play. 20 makes it 5 hours.
+[status.hunger]
+label = "Hunger"
+max = 100
+decay_per_hour = 10
+
+# From full to empty in under 7 hours of play.
+[status.thirst]
+label = "Thirst"
+max = 100
+decay_per_hour = 15
+
+# Stress fades: from full to calm in 5 hours of play.
+[status.stress]
+label = "Stress"
+max = 100
+start = 0
+decay_per_hour = 20
