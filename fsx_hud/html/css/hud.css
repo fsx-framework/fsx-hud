@@ -1,0 +1,235 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* The display: small panels at the top, the street above the minimap, the
+   weapon and the speedometer in a corner. Nothing takes the pointer. */
+
+.hud {
+  position: fixed;
+  inset: 0;
+  color: var(--fsx-white);
+  pointer-events: none;
+  font-family: var(--fsx-font-display);
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0.0625rem 0.1875rem rgb(0 0 0 / 0.8);
+}
+
+/* The kit's icon pen, for icons drawn straight into this page. */
+svg.icon { display: block; width: 100%; height: 100%; overflow: visible; }
+svg.icon .stroke,
+svg.icon .both { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+svg.icon .solid { fill: currentColor; }
+
+/* ------------------------------------------------------------ info */
+
+.info {
+  position: absolute;
+  display: grid;
+  justify-items: start;
+  gap: 0.5rem;
+}
+
+.info[data-side="r"] { justify-items: end; }
+.info[data-side="c"] { justify-items: center; }
+
+.info .line { display: flex; gap: 0.5rem; }
+.info .line:empty { display: none; }
+
+.pill {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: max-content;
+  padding: 0.25rem 0.75rem 0.25rem 0.25rem;
+  border: 0.0625rem solid rgb(255 255 255 / 0.05);
+  border-radius: var(--corner, 0.75rem);
+  background: var(--panel, rgb(12 13 15 / 0.88));
+  font-size: var(--fsx-text-m);
+  font-weight: var(--fsx-weight-bold);
+  line-height: 1.2;
+}
+
+.pill[hidden] { display: none; }
+.pill.alone { position: absolute; }
+.pill.plain { padding: 0.5rem 0.75rem; }
+.pill.cash.tint { background: linear-gradient(100deg, rgb(38 92 44 / 0.92), var(--panel, rgb(12 13 15 / 0.88)) 70%); }
+.pill.bank.tint { background: linear-gradient(100deg, rgb(28 78 98 / 0.92), var(--panel, rgb(12 13 15 / 0.88)) 70%); }
+.no-icons .pill { padding: 0.5rem 0.75rem; }
+.no-icons .pill .glyph { display: none; }
+
+.pill .glyph {
+  display: grid;
+  place-items: center;
+  width: 1.875rem;
+  height: 1.875rem;
+  border-radius: var(--corner-in, 0.625rem);
+  background: rgb(6 7 9 / 0.55);
+}
+
+.pill .glyph svg { width: 1.0625rem; height: 1.0625rem; }
+.pill .muted { color: var(--fsx-color-text-muted); font-weight: var(--fsx-weight-regular, 400); }
+.pill.logo { padding: 0; border: 0; background: none; }
+.pill.logo img { display: block; max-width: 12rem; height: 3.5rem; object-fit: contain; }
+.pill.other.tint { background: linear-gradient(100deg, rgb(122 58 24 / 0.92), var(--panel, rgb(12 13 15 / 0.88)) 70%); }
+.pill .delta { color: #4ade80; }
+.pill .delta.less { color: var(--fsx-color-accent-text); }
+.pill .value.negative { color: var(--fsx-color-accent-text); }
+
+.pill .value.bump {
+  animation: bump var(--fsx-duration-slow) var(--fsx-ease-out);
+}
+
+@keyframes bump {
+  from { transform: translateY(-0.25rem); opacity: 0.4; }
+  to { transform: none; opacity: 1; }
+}
+
+.duty {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--fsx-gray-400);
+}
+
+.duty.on { background: #4ade80; }
+
+/* ------------------------------------------------------------ weapon */
+
+.weapon {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+}
+
+.weapon[hidden] { display: none; }
+
+.weapon.panel {
+  padding: 0.5rem 1rem 0.5rem 0.75rem;
+  border: 0.0625rem solid rgb(255 255 255 / 0.05);
+  border-radius: var(--corner, 0.75rem);
+  background: var(--panel, rgb(12 13 15 / 0.88));
+}
+
+.weapon-icon { width: 5.25rem; height: 2.25rem; object-fit: contain; }
+.weapon-icon[hidden] { display: none; }
+.weapon-text { display: grid; line-height: 1.25; }
+.weapon-text strong { font-size: var(--fsx-text-m); font-weight: var(--fsx-weight-bold); white-space: nowrap; }
+.rounds { color: var(--fsx-color-text-muted); font-size: var(--fsx-text-s); font-weight: var(--fsx-weight-bold); }
+.rounds.empty { color: var(--fsx-color-accent-text); }
+
+.condition { overflow: hidden; height: 0.1875rem; margin-top: 0.25rem; border-radius: 0.125rem; background: rgb(255 255 255 / 0.18); }
+.condition i { display: block; height: 100%; background: #4ade80; transform-origin: left; }
+.condition.worn i { background: #fbbf24; }
+.condition.broken i { background: #ff3b4e; }
+
+/* ------------------------------------------------------------ minimap and place */
+
+/* where the game draws its map */
+.map { position: absolute; border-radius: 0.375rem; }
+.map.round { border-radius: 50%; }
+
+.place[hidden] { display: none; }
+
+.place {
+  position: absolute;
+  left: var(--place-left, 1.5vw);
+  bottom: calc(var(--place-bottom, 20vh) + 0.625rem);
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+/* the map is at the top of the screen */
+.place.under {
+  top: calc(100vh - var(--place-floor, 0vh) + 0.625rem);
+  bottom: auto;
+}
+
+.point {
+  min-width: 1.75rem;
+  font-size: var(--fsx-text-l);
+  font-weight: var(--fsx-weight-bold);
+}
+
+.where {
+  display: grid;
+  max-width: 20rem;
+}
+
+.street,
+.zone {
+  overflow: hidden;
+  font-family: var(--fsx-font);
+  font-size: var(--fsx-text-s);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.zone {
+  color: var(--fsx-color-text-muted);
+  font-size: var(--fsx-text-xs);
+}
+
+/* street, way and postal code under it */
+.near { display: flex; gap: 0.625rem; min-width: 0; }
+.near > span { flex: none; color: var(--fsx-color-text-muted); font-size: var(--fsx-text-xs); }
+.near > .zone { flex: 0 1 auto; }
+
+/* ------------------------------------------------------------ compass tape */
+
+.compass { position: absolute; width: 20rem; text-align: center; }
+.compass .window {
+  position: relative;
+  overflow: hidden;
+  height: 2rem;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+}
+.compass .strip { position: absolute; inset: 0; transition: transform 100ms linear; }
+.compass .strip.jump { transition: none; }
+.compass .strip span {
+  position: absolute;
+  width: 3rem;
+  margin-left: -1.5rem;
+  padding-top: 0.5rem;
+  color: rgb(255 255 255 / 0.65);
+  font-size: var(--fsx-text-xs);
+}
+.compass .strip span::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 0.0625rem;
+  height: 0.375rem;
+  background: rgb(255 255 255 / 0.5);
+}
+.compass .strip .major { color: var(--fsx-white); font-size: var(--fsx-text-m); font-weight: var(--fsx-weight-bold); line-height: 1.2; }
+.compass .now {
+  display: inline-block;
+  padding: 0.0625rem 0.5rem;
+  border-radius: var(--fsx-radius-s);
+  background: var(--panel, rgb(12 13 15 / 0.88));
+  font-size: var(--fsx-text-xs);
+  font-weight: var(--fsx-weight-bold);
+}
+
+/* ------------------------------------------------------------ cinematic bars */
+
+.bars i {
+  position: fixed;
+  right: 0;
+  left: 0;
+  height: var(--bar, 12vh);
+  background: #000;
+  transform: scaleY(0);
+  transition: transform 400ms var(--fsx-ease-out);
+}
+.bars i:first-child { top: 0; transform-origin: top; }
+.bars i:last-child { bottom: 0; transform-origin: bottom; }
+.bars.on i { transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .value.bump { animation: none; }
+  .compass .strip,
+  .bars i { transition: none; }
+}

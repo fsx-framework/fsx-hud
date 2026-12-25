@@ -1,0 +1,320 @@
+{
+  "label": "HUD",
+  "groups": [
+    {
+      "label": "Screen",
+      "settings": [
+        {"key": "look.size", "type": "number", "player": true, "default": 100, "min": 60, "max": 150, "step": 5, "unit": "%", "integer": true, "label": "Size of everything", "help": "On top of the size of each part."},
+        {"key": "hud.refresh", "type": "select", "player": true, "default": "normal", "label": "Speedometer updates", "help": "Slow is easier on an older computer.", "options": [{"value": "fast", "label": "Fast"}, {"value": "normal", "label": "Normal"}, {"value": "slow", "label": "Slow"}]},
+        {"key": "cinema.size", "type": "number", "player": true, "default": 12, "min": 4, "max": 25, "step": 1, "unit": "%", "integer": true, "label": "Cinematic bars", "help": "How high the black bars are."}
+      ]
+    },
+    {
+      "label": "Info",
+      "settings": [
+        {"key": "show.info", "type": "boolean", "player": true, "default": true, "label": "Show the info"},
+        {"key": "info.when", "type": "select", "player": true, "default": "always", "label": "When", "help": "Set the key in the key bindings of the game, under FiveM.", "options": [{"value": "always", "label": "Always"}, {"value": "key", "label": "While a key is held"}]},
+        {"key": "show.logo", "type": "boolean", "player": true, "default": true, "label": "Logo", "help": "Shows when the server has one."},
+        {"key": "show.server", "type": "boolean", "player": true, "default": true, "label": "Server name"},
+        {"key": "show.id", "type": "boolean", "player": true, "default": true, "label": "Player ID"},
+        {"key": "show.online", "type": "boolean", "player": true, "default": true, "label": "Players online"},
+        {"key": "show.clock", "type": "boolean", "player": true, "default": true, "label": "Clock"},
+        {"key": "show.date", "type": "boolean", "player": true, "default": false, "label": "Date"},
+        {"key": "show.job", "type": "boolean", "player": true, "default": true, "label": "Job and duty"},
+        {"key": "show.group", "type": "boolean", "player": true, "default": true, "label": "Second group", "help": "A gang, for example."},
+        {"key": "info.arrange", "type": "select", "player": true, "default": "lines", "label": "Arrange it in", "options": [{"value": "lines", "label": "Lines"}, {"value": "row", "label": "One row"}, {"value": "column", "label": "One column"}]},
+        {"key": "info.clock", "type": "select", "player": true, "default": "game", "label": "Clock shows", "options": [{"value": "game", "label": "Game time"}, {"value": "real", "label": "Real time"}]},
+        {"key": "info.hours", "type": "select", "player": true, "default": "24", "label": "Hours", "options": [{"value": "24", "label": "24 hours"}, {"value": "12", "label": "12 hours"}]},
+        {"key": "info.date", "type": "select", "player": true, "default": "dmy", "label": "Date as", "options": [{"value": "dmy", "label": "24/12/2026"}, {"value": "mdy", "label": "12/24/2026"}, {"value": "ymd", "label": "2026-12-24"}]},
+        {"key": "info.serverName", "type": "text", "default": "", "max": 40, "label": "Name to show", "help": "Empty: sv_projectName, or sv_hostname without one."},
+        {"key": "info.logo", "type": "text", "default": "", "max": 200, "label": "Address of the logo", "help": "A picture, https:// or nui://. Empty for none."}
+      ]
+    },
+    {
+      "label": "Money",
+      "settings": [
+        {"key": "show.cash", "type": "boolean", "player": true, "default": true, "label": "Cash"},
+        {"key": "show.bank", "type": "boolean", "player": true, "default": true, "label": "Bank"},
+        {"key": "show.other", "type": "boolean", "player": true, "default": true, "label": "Other money", "help": "Shows when the server has a third kind."},
+        {"key": "money.when", "type": "select", "player": true, "default": "always", "label": "When", "options": [{"value": "always", "label": "Always"}, {"value": "change", "label": "For a moment after a change"}]},
+        {"key": "money.change", "type": "boolean", "player": true, "default": true, "label": "Show what came or went"},
+        {"key": "money.cents", "type": "boolean", "player": true, "default": false, "label": "Cents"},
+        {"key": "money.tint", "type": "boolean", "player": true, "default": true, "label": "Colour the money fields"},
+        {"key": "money.other", "type": "text", "default": "", "max": 32, "label": "Third account", "help": "An account kind of the core, such as dirty. Empty for none."},
+        {"key": "money.currency.symbol", "type": "text", "default": "$", "max": 4, "label": "Money symbol"},
+        {"key": "money.currency.digits", "type": "number", "default": 2, "min": 0, "max": 4, "step": 1, "integer": true, "label": "Decimals of the money", "help": "The same as minor_digits under [economy] in fsx.toml."},
+        {"key": "money.command", "type": "text", "default": "money", "max": 24, "label": "Command that shows the money for a moment", "help": "Empty for none."}
+      ]
+    },
+    {
+      "label": "Panels",
+      "settings": [
+        {"key": "look.colour", "type": "colour", "player": true, "default": "#0c0d0f", "label": "Panel colour"},
+        {"key": "look.opacity", "type": "number", "player": true, "default": 88, "min": 0, "max": 100, "step": 1, "unit": "%", "integer": true, "label": "Panel opacity"},
+        {"key": "look.text", "type": "colour", "player": true, "default": "#f5f5f6", "label": "Text colour"},
+        {"key": "look.corners", "type": "number", "player": true, "default": 12, "min": 0, "max": 24, "step": 1, "unit": "px", "integer": true, "label": "Rounded corners"},
+        {"key": "look.icons", "type": "boolean", "player": true, "default": true, "label": "Icons in the info"}
+      ]
+    },
+    {
+      "label": "Vehicle",
+      "settings": [
+        {"key": "show.vehicle", "type": "boolean", "player": true, "default": true, "label": "Speedometer"},
+        {"key": "vehicle.style", "type": "select", "player": true, "default": "gauge", "label": "Style", "options": [{"value": "gauge", "label": "Gauge"}, {"value": "sport", "label": "Sport"}, {"value": "blocks", "label": "Blocks"}, {"value": "digital", "label": "Digital"}, {"value": "capsule", "label": "Capsule"}, {"value": "ring", "label": "Ring"}]},
+        {"key": "vehicle.unit", "type": "select", "player": true, "default": "kmh", "label": "Speed in", "options": [{"value": "kmh", "label": "km/h"}, {"value": "mph", "label": "mph"}]},
+        {"key": "vehicle.knots", "type": "boolean", "player": true, "default": true, "label": "Knots in boats and aircraft"},
+        {"key": "vehicle.altitude", "type": "select", "player": true, "default": "m", "label": "Altitude in", "options": [{"value": "m", "label": "Metres"}, {"value": "ft", "label": "Feet"}]},
+        {"key": "vehicle.colour", "type": "colour", "player": true, "auto": true, "default": "", "label": "Dial colour", "help": "Empty: the colour of the server."},
+        {"key": "vehicle.panel", "type": "boolean", "player": true, "default": false, "label": "Dark panel behind it"},
+        {"key": "vehicle.lamps", "type": "boolean", "player": true, "default": true, "label": "Lamps", "help": "Indicators, lights, seatbelt and more."},
+        {"key": "vehicle.distance", "type": "boolean", "player": true, "default": true, "label": "Distance driven", "help": "Shows when a script counts it."},
+        {"key": "vehicle.passenger", "type": "boolean", "player": true, "default": true, "label": "Also as a passenger"},
+        {"key": "vehicle.lowFuelNotice", "type": "boolean", "player": true, "default": true, "label": "Say when the fuel is low"},
+        {"key": "vehicle.beltSound", "type": "boolean", "player": true, "default": false, "label": "Sound without a seatbelt"},
+        {"key": "vehicle.maxSpeed", "type": "number", "default": 260, "min": 100, "max": 600, "step": 10, "unit": "km/h", "integer": true, "label": "Full dial at"},
+        {"key": "vehicle.lowFuel", "type": "number", "default": 15, "min": 0, "max": 100, "step": 1, "unit": "%", "integer": true, "label": "Fuel warning from"},
+        {"key": "vehicle.badEngine", "type": "number", "default": 40, "min": 0, "max": 100, "step": 1, "unit": "%", "integer": true, "label": "Engine warning from"},
+        {"key": "vehicle.fuel", "type": "text", "default": "", "max": 80, "label": "Fuel from", "help": "resource.export of a fuel script that answers 0 to 100 for a vehicle. Empty: the fuel level of the game."},
+        {"key": "vehicle.readings", "type": "text", "default": "", "max": 80, "label": "Seatbelt and more from", "help": "resource.export of a driving script. Empty for none."}
+      ]
+    },
+    {
+      "label": "Street and compass",
+      "settings": [
+        {"key": "show.location", "type": "boolean", "player": true, "default": true, "label": "Street and compass"},
+        {"key": "location.when", "type": "select", "player": true, "default": "vehicle", "label": "When", "options": [{"value": "vehicle", "label": "In vehicles"}, {"value": "always", "label": "Also on foot"}]},
+        {"key": "show.street", "type": "boolean", "player": true, "default": true, "label": "Street and area"},
+        {"key": "location.crossing", "type": "boolean", "player": true, "default": true, "label": "Crossing street"},
+        {"key": "show.waypoint", "type": "boolean", "player": true, "default": true, "label": "Way to the waypoint"},
+        {"key": "show.postal", "type": "boolean", "player": true, "default": true, "label": "Postal code", "help": "Shows when the server has a list."},
+        {"key": "show.compass", "type": "boolean", "player": true, "default": true, "label": "Compass"},
+        {"key": "compass.style", "type": "select", "player": true, "default": "letter", "label": "Compass as", "options": [{"value": "letter", "label": "Letter"}, {"value": "degrees", "label": "Letter and degrees"}, {"value": "tape", "label": "Tape"}]},
+        {"key": "compass.follow", "type": "select", "player": true, "default": "body", "label": "Compass follows", "options": [{"value": "body", "label": "The player"}, {"value": "camera", "label": "The camera"}]}
+      ]
+    },
+    {
+      "label": "Minimap",
+      "settings": [
+        {"key": "minimap.show", "type": "select", "player": true, "default": "vehicle", "label": "Show it", "options": [{"value": "always", "label": "Always"}, {"value": "vehicle", "label": "In vehicles"}, {"value": "never", "label": "Never"}]},
+        {"key": "minimap.shape", "type": "select", "player": true, "default": "rect", "label": "Shape", "options": [{"value": "rect", "label": "Rectangle"}, {"value": "circle", "label": "Circle"}]},
+        {"key": "minimap.north", "type": "boolean", "player": true, "default": false, "label": "North is always up"},
+        {"key": "minimap.northMark", "type": "boolean", "player": true, "default": true, "label": "Mark for the north"},
+        {"key": "minimap.hideBars", "type": "boolean", "default": true, "label": "Hide the game's own health bars"}
+      ]
+    },
+    {
+      "label": "Weapon",
+      "settings": [
+        {"key": "show.weapon", "type": "boolean", "player": true, "default": true, "label": "Weapon in hand"},
+        {"key": "weapon.picture", "type": "boolean", "player": true, "default": true, "label": "Picture"},
+        {"key": "weapon.condition", "type": "boolean", "player": true, "default": true, "label": "Condition", "help": "Shows when a script tells it."},
+        {"key": "weapon.panel", "type": "boolean", "player": true, "default": true, "label": "Dark panel behind it"}
+      ]
+    },
+    {
+      "label": "Status icons",
+      "settings": [
+        {"key": "status.show", "type": "boolean", "player": true, "default": true, "label": "Show the status icons"},
+        {"key": "status.style", "type": "select", "player": true, "default": "ring", "label": "Style", "options": [{"value": "ring", "label": "Ring"}, {"value": "dots", "label": "Dots"}, {"value": "fill", "label": "Fill"}, {"value": "square", "label": "Square"}, {"value": "hexagon", "label": "Hexagon"}, {"value": "bar", "label": "Bar"}]},
+        {"key": "status.direction", "type": "select", "player": true, "default": "row", "label": "Direction", "options": [{"value": "row", "label": "Side by side"}, {"value": "column", "label": "Stacked"}]},
+        {"key": "status.gap", "type": "number", "player": true, "default": 0.625, "min": 0, "max": 2, "step": 0.125, "unit": "rem", "label": "Space between icons"},
+        {"key": "status.values", "type": "boolean", "player": true, "default": false, "label": "Numbers"},
+        {"key": "status.backdrop", "type": "boolean", "player": true, "default": true, "label": "Dark backdrop", "help": "Keeps the icons readable over bright scenes."},
+        {"key": "status.colour", "type": "colour", "player": true, "default": "#0a0b0e", "label": "Backdrop colour"},
+        {"key": "status.opacity", "type": "number", "player": true, "default": 52, "min": 0, "max": 100, "step": 1, "unit": "%", "integer": true, "label": "Backdrop opacity"}
+      ]
+    },
+    {
+      "label": "When an icon shows",
+      "settings": [
+        {"key": "items.health.show", "type": "select", "player": true, "default": "always", "label": "Health", "options": [{"value": "always", "label": "Always"}, {"value": "auto", "label": "When hurt"}, {"value": "never", "label": "Never"}]},
+        {"key": "items.armour.show", "type": "select", "player": true, "default": "auto", "label": "Armour", "options": [{"value": "always", "label": "Always"}, {"value": "auto", "label": "When worn"}, {"value": "never", "label": "Never"}]},
+        {"key": "items.hunger.show", "type": "select", "player": true, "default": "always", "label": "Food", "options": [{"value": "always", "label": "Always"}, {"value": "auto", "label": "When low"}, {"value": "never", "label": "Never"}]},
+        {"key": "items.thirst.show", "type": "select", "player": true, "default": "always", "label": "Water", "options": [{"value": "always", "label": "Always"}, {"value": "auto", "label": "When low"}, {"value": "never", "label": "Never"}]},
+        {"key": "items.stamina.show", "type": "select", "player": true, "default": "auto", "label": "Stamina", "options": [{"value": "always", "label": "Always"}, {"value": "auto", "label": "When used"}, {"value": "never", "label": "Never"}]},
+        {"key": "items.air.show", "type": "select", "player": true, "default": "auto", "label": "Air", "options": [{"value": "always", "label": "Always"}, {"value": "auto", "label": "Under water"}, {"value": "never", "label": "Never"}]},
+        {"key": "items.stress.show", "type": "select", "player": true, "default": "always", "label": "Stress", "options": [{"value": "always", "label": "Always"}, {"value": "auto", "label": "When stressed"}, {"value": "never", "label": "Never"}]},
+        {"key": "items.voice.show", "type": "select", "player": true, "default": "always", "label": "Voice", "options": [{"value": "always", "label": "Always"}, {"value": "auto", "label": "While talking"}, {"value": "never", "label": "Never"}]},
+        {"key": "items.radio.show", "type": "select", "player": true, "default": "always", "label": "Radio", "options": [{"value": "always", "label": "In a channel"}, {"value": "auto", "label": "While talking"}, {"value": "never", "label": "Never"}]},
+        {"key": "items.parachute.show", "type": "select", "player": true, "default": "always", "label": "Parachute", "options": [{"value": "always", "label": "Always"}, {"value": "never", "label": "Never"}]},
+        {"key": "items.health.at", "type": "number", "player": true, "default": 100, "min": 1, "max": 100, "step": 1, "unit": "%", "integer": true, "label": "Health counts as low below"},
+        {"key": "items.hunger.at", "type": "number", "player": true, "default": 50, "min": 1, "max": 100, "step": 1, "unit": "%", "integer": true, "label": "Food counts as low below"},
+        {"key": "items.thirst.at", "type": "number", "player": true, "default": 50, "min": 1, "max": 100, "step": 1, "unit": "%", "integer": true, "label": "Water counts as low below"},
+        {"key": "items.stress.at", "type": "number", "player": true, "default": 1, "min": 1, "max": 100, "step": 1, "unit": "%", "integer": true, "label": "Stress counts from"}
+      ]
+    },
+    {
+      "label": "Icon colours",
+      "settings": [
+        {"key": "items.health.colour", "type": "colour", "player": true, "default": "#f43f5e", "label": "Health"},
+        {"key": "items.armour.colour", "type": "colour", "player": true, "default": "#3b82f6", "label": "Armour"},
+        {"key": "items.hunger.colour", "type": "colour", "player": true, "default": "#f59e0b", "label": "Food"},
+        {"key": "items.thirst.colour", "type": "colour", "player": true, "default": "#22d3ee", "label": "Water"},
+        {"key": "items.stamina.colour", "type": "colour", "player": true, "default": "#84cc16", "label": "Stamina"},
+        {"key": "items.air.colour", "type": "colour", "player": true, "default": "#7dd3fc", "label": "Air"},
+        {"key": "items.stress.colour", "type": "colour", "player": true, "default": "#c084fc", "label": "Stress"},
+        {"key": "items.voice.colour", "type": "colour", "player": true, "default": "#f5f5f6", "label": "Voice"},
+        {"key": "items.radio.colour", "type": "colour", "player": true, "default": "#4ade80", "label": "Radio"},
+        {"key": "items.parachute.colour", "type": "colour", "player": true, "default": "#f5f5f6", "label": "Parachute"}
+      ]
+    },
+    {
+      "label": "Places",
+      "settings": [
+        {"key": "info.place", "type": "place", "player": true, "default": "tr 98.5 2.5 1", "label": "Info"},
+        {"key": "vehicle.place", "type": "place", "player": true, "default": "br 98.5 97.5 1", "label": "Speedometer"},
+        {"key": "weapon.place", "type": "place", "player": true, "auto": true, "default": "", "label": "Weapon"},
+        {"key": "minimap.place", "type": "place", "player": true, "default": "bl 1.5 97.5 1", "label": "Minimap"},
+        {"key": "location.place", "type": "place", "player": true, "auto": true, "default": "", "label": "Street"},
+        {"key": "compass.place", "type": "place", "player": true, "default": "tc 50 2.5 1", "label": "Compass tape"},
+        {"key": "status.place", "type": "place", "player": true, "default": "bc 50 97.5 1", "label": "Status icons"}
+      ]
+    },
+    {
+      "label": "Places of single parts",
+      "settings": [
+        {"key": "pills.logo.place", "type": "place", "player": true, "auto": true, "default": "", "label": "Logo"},
+        {"key": "pills.server.place", "type": "place", "player": true, "auto": true, "default": "", "label": "Server name"},
+        {"key": "pills.id.place", "type": "place", "player": true, "auto": true, "default": "", "label": "Player ID"},
+        {"key": "pills.online.place", "type": "place", "player": true, "auto": true, "default": "", "label": "Players online"},
+        {"key": "pills.clock.place", "type": "place", "player": true, "auto": true, "default": "", "label": "Clock"},
+        {"key": "pills.date.place", "type": "place", "player": true, "auto": true, "default": "", "label": "Date"},
+        {"key": "pills.job.place", "type": "place", "player": true, "auto": true, "default": "", "label": "Job and duty"},
+        {"key": "pills.group.place", "type": "place", "player": true, "auto": true, "default": "", "label": "Second group"},
+        {"key": "pills.cash.place", "type": "place", "player": true, "auto": true, "default": "", "label": "Cash"},
+        {"key": "pills.bank.place", "type": "place", "player": true, "auto": true, "default": "", "label": "Bank"},
+        {"key": "pills.other.place", "type": "place", "player": true, "auto": true, "default": "", "label": "Other money"},
+        {"key": "items.health.place", "type": "place", "player": true, "auto": true, "default": "", "label": "Health"},
+        {"key": "items.armour.place", "type": "place", "player": true, "auto": true, "default": "", "label": "Armour"},
+        {"key": "items.hunger.place", "type": "place", "player": true, "auto": true, "default": "", "label": "Food"},
+        {"key": "items.thirst.place", "type": "place", "player": true, "auto": true, "default": "", "label": "Water"},
+        {"key": "items.stamina.place", "type": "place", "player": true, "auto": true, "default": "", "label": "Stamina"},
+        {"key": "items.air.place", "type": "place", "player": true, "auto": true, "default": "", "label": "Air"},
+        {"key": "items.stress.place", "type": "place", "player": true, "auto": true, "default": "", "label": "Stress"},
+        {"key": "items.voice.place", "type": "place", "player": true, "auto": true, "default": "", "label": "Voice"},
+        {"key": "items.radio.place", "type": "place", "player": true, "auto": true, "default": "", "label": "Radio"},
+        {"key": "items.parachute.place", "type": "place", "player": true, "auto": true, "default": "", "label": "Parachute"}
+      ]
+    },
+    {
+      "label": "Stretch",
+      "settings": [
+        {"key": "info.stretch", "type": "number", "player": true, "default": 1, "min": 0.4, "max": 2.5, "step": 0.01, "label": "Info, stretched"},
+        {"key": "vehicle.stretch", "type": "number", "player": true, "default": 1, "min": 0.4, "max": 2.5, "step": 0.01, "label": "Speedometer, stretched"},
+        {"key": "weapon.stretch", "type": "number", "player": true, "default": 1, "min": 0.4, "max": 2.5, "step": 0.01, "label": "Weapon, stretched"},
+        {"key": "minimap.stretch", "type": "number", "player": true, "default": 1, "min": 0.4, "max": 2.5, "step": 0.01, "label": "Minimap, stretched"},
+        {"key": "location.stretch", "type": "number", "player": true, "default": 1, "min": 0.4, "max": 2.5, "step": 0.01, "label": "Street, stretched"},
+        {"key": "compass.stretch", "type": "number", "player": true, "default": 1, "min": 0.4, "max": 2.5, "step": 0.01, "label": "Compass tape, stretched"},
+        {"key": "status.stretch", "type": "number", "player": true, "default": 1, "min": 0.4, "max": 2.5, "step": 0.01, "label": "Status icons, stretched"},
+        {"key": "pills.logo.stretch", "type": "number", "player": true, "default": 1, "min": 0.4, "max": 2.5, "step": 0.01, "label": "Logo, stretched"},
+        {"key": "pills.server.stretch", "type": "number", "player": true, "default": 1, "min": 0.4, "max": 2.5, "step": 0.01, "label": "Server name, stretched"},
+        {"key": "pills.id.stretch", "type": "number", "player": true, "default": 1, "min": 0.4, "max": 2.5, "step": 0.01, "label": "Player ID, stretched"},
+        {"key": "pills.online.stretch", "type": "number", "player": true, "default": 1, "min": 0.4, "max": 2.5, "step": 0.01, "label": "Players online, stretched"},
+        {"key": "pills.clock.stretch", "type": "number", "player": true, "default": 1, "min": 0.4, "max": 2.5, "step": 0.01, "label": "Clock, stretched"},
+        {"key": "pills.date.stretch", "type": "number", "player": true, "default": 1, "min": 0.4, "max": 2.5, "step": 0.01, "label": "Date, stretched"},
+        {"key": "pills.job.stretch", "type": "number", "player": true, "default": 1, "min": 0.4, "max": 2.5, "step": 0.01, "label": "Job and duty, stretched"},
+        {"key": "pills.group.stretch", "type": "number", "player": true, "default": 1, "min": 0.4, "max": 2.5, "step": 0.01, "label": "Second group, stretched"},
+        {"key": "pills.cash.stretch", "type": "number", "player": true, "default": 1, "min": 0.4, "max": 2.5, "step": 0.01, "label": "Cash, stretched"},
+        {"key": "pills.bank.stretch", "type": "number", "player": true, "default": 1, "min": 0.4, "max": 2.5, "step": 0.01, "label": "Bank, stretched"},
+        {"key": "pills.other.stretch", "type": "number", "player": true, "default": 1, "min": 0.4, "max": 2.5, "step": 0.01, "label": "Other money, stretched"},
+        {"key": "items.health.stretch", "type": "number", "player": true, "default": 1, "min": 0.4, "max": 2.5, "step": 0.01, "label": "Health, stretched"},
+        {"key": "items.armour.stretch", "type": "number", "player": true, "default": 1, "min": 0.4, "max": 2.5, "step": 0.01, "label": "Armour, stretched"},
+        {"key": "items.hunger.stretch", "type": "number", "player": true, "default": 1, "min": 0.4, "max": 2.5, "step": 0.01, "label": "Food, stretched"},
+        {"key": "items.thirst.stretch", "type": "number", "player": true, "default": 1, "min": 0.4, "max": 2.5, "step": 0.01, "label": "Water, stretched"},
+        {"key": "items.stamina.stretch", "type": "number", "player": true, "default": 1, "min": 0.4, "max": 2.5, "step": 0.01, "label": "Stamina, stretched"},
+        {"key": "items.air.stretch", "type": "number", "player": true, "default": 1, "min": 0.4, "max": 2.5, "step": 0.01, "label": "Air, stretched"},
+        {"key": "items.stress.stretch", "type": "number", "player": true, "default": 1, "min": 0.4, "max": 2.5, "step": 0.01, "label": "Stress, stretched"},
+        {"key": "items.voice.stretch", "type": "number", "player": true, "default": 1, "min": 0.4, "max": 2.5, "step": 0.01, "label": "Voice, stretched"},
+        {"key": "items.radio.stretch", "type": "number", "player": true, "default": 1, "min": 0.4, "max": 2.5, "step": 0.01, "label": "Radio, stretched"},
+        {"key": "items.parachute.stretch", "type": "number", "player": true, "default": 1, "min": 0.4, "max": 2.5, "step": 0.01, "label": "Parachute, stretched"}
+      ]
+    },
+    {
+      "label": "Parts of the package",
+      "settings": [
+        {"key": "modules.display", "type": "boolean", "default": true, "label": "Info, money, speedometer, weapon, street and compass"},
+        {"key": "modules.minimap", "type": "boolean", "default": true, "label": "Minimap", "help": "Off: the map stays as the game has it, for servers with another minimap."},
+        {"key": "modules.needs", "type": "boolean", "default": true, "label": "Status icons, effects of hunger and thirst, stress"},
+        {"key": "modules.settings", "type": "boolean", "default": true, "label": "Settings menu"}
+      ]
+    },
+    {
+      "label": "The game's own HUD",
+      "settings": [
+        {"key": "game.names", "type": "boolean", "default": true, "label": "Hide street, area and vehicle names"},
+        {"key": "game.money", "type": "boolean", "default": true, "label": "Hide the game's money"},
+        {"key": "game.wanted", "type": "boolean", "default": false, "label": "Hide the wanted stars"},
+        {"key": "game.reticle", "type": "boolean", "default": false, "label": "Hide the dot while aiming"}
+      ]
+    },
+    {
+      "label": "Hunger and thirst",
+      "settings": [
+        {"key": "effects.enabled", "type": "boolean", "default": true, "label": "Empty needs have effects"},
+        {"key": "effects.warnings", "type": "boolean", "default": true, "label": "Say when a need runs low"},
+        {"key": "effects.low", "type": "number", "default": 20, "min": 1, "max": 99, "step": 1, "unit": "%", "integer": true, "label": "First warning below"},
+        {"key": "effects.veryLow", "type": "number", "default": 10, "min": 1, "max": 99, "step": 1, "unit": "%", "integer": true, "label": "Second warning below"},
+        {"key": "effects.screen", "type": "boolean", "default": true, "label": "Blur the screen a little when a need is nearly empty"},
+        {"key": "effects.hunger", "type": "number", "default": 2, "min": 0, "max": 50, "step": 1, "integer": true, "label": "Health lost without food", "help": "Each time. A full ped has 100."},
+        {"key": "effects.thirst", "type": "number", "default": 2, "min": 0, "max": 50, "step": 1, "integer": true, "label": "Health lost without water", "help": "Each time."},
+        {"key": "effects.seconds", "type": "number", "default": 10, "min": 1, "max": 600, "step": 1, "unit": "s", "integer": true, "label": "Time between two losses of health"},
+        {"key": "effects.down", "type": "text", "default": "", "max": 80, "label": "Player is down from", "help": "resource.export that answers true while a player is down: no warnings and no damage then. Empty for none."}
+      ]
+    },
+    {
+      "label": "Stress",
+      "settings": [
+        {"key": "stress.enabled", "type": "boolean", "default": true, "label": "Stress builds up", "help": "It needs a status \"stress\" in fsx.toml."},
+        {"key": "stress.multiplier", "type": "number", "default": 1, "min": 0, "max": 10, "step": 0.1, "label": "Stress multiplier", "help": "2 is twice as fast, 0.5 half as fast."},
+        {"key": "stress.shooting", "type": "number", "default": 0.4, "min": 0, "max": 10, "step": 0.1, "label": "Points per shot", "help": "Stress goes from 0 to 100."},
+        {"key": "stress.speeding", "type": "number", "default": 1, "min": 0, "max": 10, "step": 0.1, "label": "Points per 10 seconds of speeding"},
+        {"key": "stress.speedKmh", "type": "number", "default": 140, "min": 60, "max": 400, "step": 5, "unit": "km/h", "integer": true, "label": "Speeding from"},
+        {"key": "stress.speedUnbelted", "type": "number", "default": 80, "min": 20, "max": 400, "step": 5, "unit": "km/h", "integer": true, "label": "Speeding without a seatbelt from"},
+        {"key": "stress.crash", "type": "number", "default": 4, "min": 0, "max": 25, "step": 0.5, "label": "Points per crash"},
+        {"key": "stress.hurt", "type": "number", "default": 1, "min": 0, "max": 10, "step": 0.1, "label": "Points per 10 % of health lost"},
+        {"key": "stress.maxPerMinute", "type": "number", "default": 60, "min": 1, "max": 600, "step": 1, "integer": true, "label": "Most points per minute"},
+        {"key": "stress.exemptJobs", "type": "text", "default": "police, ambulance", "max": 200, "label": "Jobs without stress", "help": "Group IDs, while on duty."},
+        {"key": "stress.exemptWeapons", "type": "text", "default": "weapon_stungun, weapon_fireextinguisher, weapon_petrolcan", "max": 200, "label": "Weapons without stress"},
+        {"key": "stress.exemptClasses", "type": "text", "default": "13, 14, 15, 16, 18, 21", "max": 60, "label": "Vehicle classes without speeding", "help": "Numbers of the game: 18 are emergency vehicles."},
+        {"key": "stress.effectsFrom", "type": "number", "default": 50, "min": 10, "max": 100, "step": 5, "unit": "%", "integer": true, "label": "Effects start at"},
+        {"key": "stress.shakeCamera", "type": "boolean", "default": true, "label": "Camera shake"},
+        {"key": "stress.blurScreen", "type": "boolean", "default": true, "label": "Blur"},
+        {"key": "stress.stumble", "type": "boolean", "default": false, "label": "Players stumble at 100 %"}
+      ]
+    },
+    {
+      "label": "Settings menu",
+      "settings": [
+        {"key": "menu.command", "type": "text", "default": "settings", "max": 24, "label": "Command that opens it", "help": "Empty for none."},
+        {"key": "menu.title", "type": "text", "default": "", "max": 40, "label": "Title", "help": "Empty: \"Settings\", in the language of the server."},
+        {"key": "menu.looks", "type": "boolean", "default": true, "label": "Ready-made looks"},
+        {"key": "menu.share", "type": "boolean", "default": true, "label": "Codes to share a look"},
+        {"key": "menu.leaveOut", "type": "text", "default": "", "max": 200, "label": "Packages left out", "help": "Resource names. Choices made before still count."},
+        {"key": "menu.exportCommand", "type": "text", "default": "hudcfg", "max": 24, "label": "Command that copies your look for settings.cfg", "help": "Empty for none."}
+      ]
+    },
+    {
+      "label": "Edit Mode",
+      "settings": [
+        {"key": "editor.enabled", "type": "boolean", "default": true, "label": "Players can move and resize the HUD"},
+        {"key": "editor.snap", "type": "boolean", "default": true, "label": "Snap to the grid at first"},
+        {"key": "editor.safe", "type": "boolean", "default": true, "label": "Show the safe zone at first"},
+        {"key": "editor.zones", "type": "boolean", "default": false, "label": "Show the anchor zones at first"},
+        {"key": "editor.rows", "type": "number", "default": 54, "min": 18, "max": 108, "step": 1, "integer": true, "label": "Grid squares down the screen"},
+        {"key": "editor.overlap", "type": "number", "default": 25, "min": 5, "max": 90, "step": 5, "unit": "%", "integer": true, "label": "Parts combine from", "help": "How much of the smaller part lies over the other when it is dropped."},
+        {"key": "editor.pop", "type": "boolean", "default": true, "label": "Parts pop when they combine or come loose"}
+      ]
+    },
+    {
+      "label": "Commands and keys",
+      "settings": [
+        {"key": "hud.command", "type": "text", "default": "hud", "max": 24, "label": "Command that hides the HUD", "help": "Empty for none."},
+        {"key": "cinema.command", "type": "text", "default": "cinematic", "max": 24, "label": "Command for the cinematic bars", "help": "Empty for none."},
+        {"key": "key.hud", "type": "text", "default": "", "max": 24, "label": "Key that hides the HUD", "help": "For new players. Everyone can change it in the settings of the game. Empty for none."},
+        {"key": "key.cinema", "type": "text", "default": "", "max": 24, "label": "Key that shows the cinematic bars", "help": "For new players. Everyone can change it in the settings of the game. Empty for none."},
+        {"key": "key.info", "type": "text", "default": "", "max": 24, "label": "Key that shows the info while it is held", "help": "For new players. Everyone can change it in the settings of the game. Empty for none."},
+        {"key": "key.menu", "type": "text", "default": "", "max": 24, "label": "Key that opens the settings", "help": "For new players. Everyone can change it in the settings of the game. Empty for none."}
+      ]
+    }
+  ]
+}

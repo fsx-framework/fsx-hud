@@ -1,0 +1,366 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* The speedometer's styles (hud/dials.js). Every length follows
+   --dial-size and the main colour is --dial-colour. The player's scale
+   comes on top (applyPlace). A dial's own viewBox is 200 units across. */
+
+.vehicle {
+  --dial-size: 13rem;
+  --dim: rgb(255 255 255 / 0.16);
+  --plate: rgb(10 11 14 / 0.72);
+  --amber: #fbbf24;
+  --hot: #ff3b4e;
+  position: absolute;
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+}
+
+.dial {
+  position: relative;
+  width: var(--dial-size);
+  height: var(--dial-size);
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.plate { fill: var(--plate); }
+.plate.soft { fill: rgb(10 11 14 / 0.5); }
+
+.gauge [hidden],
+.low-arc[hidden],
+.pump[hidden],
+.gear[hidden] { display: none; }
+
+.arc {
+  fill: none;
+  stroke: var(--fsx-white);
+  stroke-width: 7;
+  transition: stroke-dasharray 100ms linear;
+}
+
+.arc.thin { stroke-width: 2.5; }
+.arc.track { stroke: var(--dim); }
+.arc.red { stroke: var(--hot); opacity: 0.45; }
+.arc.speed-arc { stroke: var(--dial-colour, var(--fsx-color-accent)); }
+.arc.fuel { stroke: var(--amber); stroke-width: 4; }
+.arc.health { stroke: rgb(255 255 255 / 0.85); stroke-width: 4; }
+.arc.fuel.track,
+.arc.health.track { opacity: 0.25; }
+.low .arc.fuel,
+.low .arc.health { stroke: var(--hot); }
+.hot .arc.rev { stroke: var(--hot); }
+
+.tick { stroke: rgb(255 255 255 / 0.55); stroke-width: 1.5; }
+.tick.minor { stroke: rgb(255 255 255 / 0.28); stroke-width: 1; }
+
+.readout {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  line-height: 1;
+}
+
+.gear {
+  min-height: 1em;
+  font-size: calc(var(--dial-size) * 0.1);
+  font-weight: var(--fsx-weight-bold);
+}
+
+.speed {
+  font-size: calc(var(--dial-size) * 0.23);
+  font-weight: var(--fsx-weight-bold);
+}
+
+.dim { opacity: 0.25; }
+
+.unit {
+  color: var(--fsx-color-text-muted);
+  font-size: calc(var(--dial-size) * 0.06);
+}
+
+/* fuel and engine, side by side in the gap of a round dial */
+.pair {
+  position: absolute;
+  bottom: 13%;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: calc(var(--dial-size) * 0.05);
+}
+
+.pump {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.1875rem;
+  color: var(--amber);
+  font-size: var(--fsx-text-xs);
+}
+
+.pump.motor { color: rgb(255 255 255 / 0.85); }
+
+.pump svg { width: calc(var(--dial-size) * 0.075); height: calc(var(--dial-size) * 0.075); }
+.pump.low,
+.pump.motor.low { color: var(--hot); animation: warn 1s ease-in-out infinite alternate; }
+
+/* ------------------------------------------------------------ gauge */
+
+.gauge { --size: calc(var(--dial-size) * 1.08); width: var(--size); height: var(--size); }
+.gauge .disc { fill: rgb(6 7 9 / 0.78); }
+.gauge .arc { stroke-width: 11; stroke-linecap: round; }
+.gauge .arc.track { stroke: rgb(255 255 255 / 0.1); }
+.gauge .arc.rev { stroke: var(--dial-colour, var(--fsx-white)); }
+.gauge .side .arc { stroke: rgb(255 255 255 / 0.82); stroke-width: 6; }
+.gauge .side .arc.track { stroke: rgb(255 255 255 / 0.14); }
+
+.gauge .number {
+  fill: rgb(255 255 255 / 0.85);
+  font-size: 10px;
+  font-weight: var(--fsx-weight-bold);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.gauge .words { fill: rgb(255 255 255 / 0.45); font-size: 6.5px; }
+.gauge .readout { padding-bottom: 6%; }
+
+.gauge .gear {
+  display: grid;
+  place-items: center;
+  width: 1.55em;
+  height: 1.55em;
+  min-height: 0;
+  margin-bottom: 0.25em;
+  border-radius: 50%;
+  background: var(--fsx-white);
+  color: #0a0b0e;
+  font-size: calc(var(--dial-size) * 0.068);
+  text-shadow: none;
+}
+
+.gauge .speed { font-size: calc(var(--dial-size) * 0.21); }
+.gauge .dim { display: none; }
+.gauge .unit { text-transform: uppercase; }
+
+.gauge .distance {
+  position: absolute;
+  bottom: 15%;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 0.25rem;
+  font-size: calc(var(--dial-size) * 0.058);
+  letter-spacing: 0.08em;
+}
+
+.gauge .distance[hidden] { display: none; }
+.gauge .distance .unit { font-size: 0.8em; letter-spacing: 0; }
+
+.gauge .mark {
+  position: absolute;
+  top: 4%;
+  width: calc(var(--dial-size) * 0.085);
+  height: calc(var(--dial-size) * 0.085);
+  color: rgb(255 255 255 / 0.85);
+}
+
+.gauge .mark[hidden] { display: none; }
+.gauge .mark.left { left: 11%; }
+.gauge .mark.right { right: 11%; }
+.gauge .mark.bad { color: var(--hot); animation: warn 1s ease-in-out infinite alternate; }
+.gauge.hot .arc.rev { stroke: var(--hot); }
+.gauge.off .readout,
+.gauge.off .number { opacity: 0.45; }
+
+/* ------------------------------------------------------------ sport */
+
+.sport .sweep {
+  stroke: var(--dial-colour, var(--fsx-color-accent));
+  stroke-width: 70;
+  opacity: 0.32;
+}
+
+.sport .number {
+  fill: rgb(255 255 255 / 0.6);
+  font-size: 13px;
+  font-style: italic;
+  font-weight: var(--fsx-weight-bold);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.sport .number.red { fill: var(--hot); }
+.sport .number.on { fill: var(--fsx-white); }
+.sport .number.red.on { fill: var(--hot); }
+
+.sport .needle {
+  fill: var(--dial-colour, var(--fsx-color-accent));
+  transform: rotate(135deg);
+  transform-origin: 100px 100px;
+  transition: transform 100ms linear;
+}
+
+.sport.hot .needle { fill: var(--hot); }
+.sport .speed { font-style: italic; }
+.sport .pair { bottom: 11%; }
+
+/* ------------------------------------------------------------ blocks */
+
+.blocks .block { stroke: var(--dim); stroke-width: 6; }
+.blocks .block.on { stroke: var(--fsx-white); }
+.blocks .block.red { stroke: rgb(255 59 78 / 0.3); }
+.blocks .block.red.on { stroke: var(--hot); }
+
+/* ------------------------------------------------------------ digital */
+
+.dial.digital {
+  display: grid;
+  gap: calc(var(--dial-size) * 0.05);
+  width: calc(var(--dial-size) * 1.25);
+  height: auto;
+  padding-top: calc(var(--dial-size) * 0.06);
+}
+
+.digital .top { display: flex; align-items: flex-end; gap: calc(var(--dial-size) * 0.05); line-height: 1; }
+
+.digital .gear {
+  display: grid;
+  place-items: center;
+  width: calc(var(--dial-size) * 0.23);
+  height: calc(var(--dial-size) * 0.23);
+  border-radius: var(--fsx-radius-s);
+  background: var(--dial-colour, var(--fsx-color-accent));
+  color: var(--dial-ink, var(--fsx-color-on-accent));
+  font-size: calc(var(--dial-size) * 0.15);
+  text-shadow: none;
+}
+
+.digital .speed { font-size: calc(var(--dial-size) * 0.32); line-height: 0.8; }
+.digital .unit { font-size: calc(var(--dial-size) * 0.08); }
+
+.digital .revs { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0.1875rem; height: calc(var(--dial-size) * 0.11); }
+.digital .revs i { border-radius: 0.0625rem; background: rgb(10 11 14 / 0.6); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1); }
+.digital .revs i.on { background: var(--fsx-white); }
+.digital .revs i.red { background: rgb(255 59 78 / 0.28); }
+.digital .revs i.red.on { background: var(--hot); }
+
+.digital .tanks { display: flex; gap: 0.875rem; }
+.digital .tank { display: flex; flex: 1; align-items: center; gap: 0.5rem; }
+.digital .tank[hidden] { display: none; }
+.digital .bar { flex: 1; overflow: hidden; height: 0.4375rem; border-radius: 0.25rem; background: rgb(10 11 14 / 0.7); }
+.digital .level { display: block; height: 100%; background: var(--amber); transform: scaleX(0); transform-origin: left; }
+.digital .health .level { background: rgb(255 255 255 / 0.85); }
+.digital .tank.low .level { background: var(--hot); }
+
+/* ------------------------------------------------------------ capsule */
+
+.dial.capsule {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--dial-size) * 0.08);
+  width: auto;
+  height: auto;
+  padding: calc(var(--dial-size) * 0.045);
+  border: var(--fsx-border);
+  border-radius: 99rem;
+  background: rgb(10 11 14 / 0.8);
+  box-shadow: var(--fsx-highlight), var(--fsx-depth-2);
+}
+
+.capsule .ring {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: calc(var(--dial-size) * 0.3);
+  height: calc(var(--dial-size) * 0.3);
+}
+
+.capsule .ring[hidden] { display: none; }
+.capsule .arc { stroke-width: 16; }
+.capsule .arc.rev { stroke: var(--dial-colour, var(--fsx-color-accent)); }
+.capsule.hot .arc.rev { stroke: var(--hot); }
+.capsule .gear { font-size: calc(var(--dial-size) * 0.13); line-height: 1; }
+.capsule .middle { display: grid; justify-items: center; gap: 0.125rem; min-width: calc(var(--dial-size) * 0.4); line-height: 1; }
+
+/* ------------------------------------------------------------ panel and lamps */
+
+.vehicle.panel {
+  gap: 0.75rem;
+  padding: 0.875rem 1rem;
+  border: var(--fsx-border);
+  border-radius: var(--fsx-radius-l);
+  background: linear-gradient(180deg, rgb(24 25 28 / 0.82), rgb(14 15 17 / 0.82));
+  box-shadow: var(--fsx-highlight), var(--fsx-depth-2);
+}
+
+.lamps {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.375rem 0.75rem;
+  border-radius: var(--fsx-radius-m);
+  background: rgb(6 7 9 / 0.7);
+}
+
+.lamps[hidden] { display: none; }
+
+.lamp {
+  width: 1.125rem;
+  height: 1.125rem;
+  color: rgb(255 255 255 / 0.22);
+}
+
+.lamp[hidden] { display: none; }
+.lamp.on { color: #2fbf5b; }
+.lamp.signal.on { animation: blink 0.8s steps(2, jump-none) infinite; }
+#hazard.on { color: var(--hot); }
+
+.lamp.bad {
+  color: var(--hot);
+  animation: warn 1s ease-in-out infinite alternate;
+}
+
+@keyframes blink {
+  to { opacity: 0.25; }
+}
+
+@keyframes warn {
+  to { opacity: 0.4; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lamp.bad,
+  .lamp.signal.on,
+  .gauge .mark.bad,
+  .pump.low { animation: none; }
+  .arc,
+  .sport .needle { transition: none; }
+}
+
+/* ------------------------------------------------------------ nitro and aircraft */
+
+.nitro {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  width: 8rem;
+  color: #7dd3fc;
+}
+
+.nitro svg { width: 0.875rem; height: 0.875rem; flex: none; }
+.nitro .bar { flex: 1; overflow: hidden; height: 0.3125rem; border-radius: 0.25rem; background: rgb(10 11 14 / 0.7); }
+.nitro i { display: block; height: 100%; background: currentColor; transform-origin: left; }
+
+.flight { display: flex; gap: 1rem; font-size: var(--fsx-text-s); font-weight: var(--fsx-weight-bold); }
+.flight .muted { color: var(--fsx-color-text-muted); font-weight: var(--fsx-weight-regular); }
