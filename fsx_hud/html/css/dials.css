@@ -87,7 +87,7 @@
 }
 
 /* fuel and engine, side by side in the gap of a round dial */
-.pair {
+.dial-icons {
   position: absolute;
   bottom: 13%;
   left: 0;
@@ -212,7 +212,7 @@
 
 .sport.hot .needle { fill: var(--hot); }
 .sport .speed { font-style: italic; }
-.sport .pair { bottom: 11%; }
+.sport .dial-icons { bottom: 11%; }
 
 /* ------------------------------------------------------------ blocks */
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+
+- The buttons of Edit Mode no longer cover each other: `Done` can be clicked everywhere.
+
 ## 0.1.0
 
 First version. Needs FSX Core 1.0 and fsx_lib 0.1.0 or newer.

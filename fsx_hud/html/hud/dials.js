@@ -118,7 +118,7 @@ function lowArcs(r) {
   const [fuel, health, icon, motor] = [lowArc('fuel', r, true), lowArc('health', r, false), pump(), engine()];
   return {
     arcs: [fuel.el, health.el],
-    icons: h('div', 'pair', icon.el, motor.el),
+    icons: h('div', 'dial-icons', icon.el, motor.el),
     set(v) {
       fuel.set(v.fuel, v.lowFuel);
       health.set(v.engine, v.badEngine);
@@ -316,7 +316,7 @@ function ring() {
   const strength = h('span', null);
   motor.el.append(strength);
   const root = h('div', 'dial ring-style', svg(s('circle', { class: 'plate soft', cx: 100, cy: 100, r: 97 }), arc('track', 90, arcDash(100)), speed, arc('thin track', 77, arcDash(100)), rev),
-    h('div', 'readout', text.gear, text.speed, text.unit), h('div', 'pair', icon.el, motor.el));
+    h('div', 'readout', text.gear, text.speed, text.unit), h('div', 'dial-icons', icon.el, motor.el));
   return {
     root,
     set(v) {
