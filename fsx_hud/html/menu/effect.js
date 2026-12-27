@@ -22,6 +22,7 @@ const ONE = {
   'show.logo': [INFO], 'show.server': [INFO], 'show.id': [INFO], 'show.online': [INFO], 'show.clock': [INFO], 'show.date': [INFO], 'show.job': [INFO],
   'show.group': [INFO], 'show.cash': [INFO], 'show.bank': [INFO], 'show.other': [INFO],
   'show.street': [PLACE], 'show.waypoint': [PLACE], 'show.postal': [PLACE], 'show.compass': [PLACE], 'location.when': [PLACE],
+  'location.background': [PLACE],
   'location.crossing': [PLACE, off('show.street')],
   'minimap.shape': [MAP], 'minimap.north': [MAP], 'minimap.northMark': [MAP],
   'status.colour': [ICONS, off('status.backdrop')], 'status.opacity': [ICONS, off('status.backdrop')],

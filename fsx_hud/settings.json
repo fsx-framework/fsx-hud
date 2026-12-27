@@ -19,7 +19,7 @@
         {"key": "show.id", "type": "boolean", "player": true, "default": true, "label": "Player ID"},
         {"key": "show.online", "type": "boolean", "player": true, "default": true, "label": "Players online"},
         {"key": "show.clock", "type": "boolean", "player": true, "default": true, "label": "Clock"},
-        {"key": "show.date", "type": "boolean", "player": true, "default": false, "label": "Date"},
+        {"key": "show.date", "type": "boolean", "player": true, "default": true, "label": "Date"},
         {"key": "show.job", "type": "boolean", "player": true, "default": true, "label": "Job and duty"},
         {"key": "show.group", "type": "boolean", "player": true, "default": true, "label": "Second group", "help": "A gang, for example."},
         {"key": "info.arrange", "type": "select", "player": true, "default": "lines", "label": "Arrange it in", "options": [{"value": "lines", "label": "Lines"}, {"value": "row", "label": "One row"}, {"value": "column", "label": "One column"}]},
@@ -82,20 +82,21 @@
       "label": "Street and compass",
       "settings": [
         {"key": "show.location", "type": "boolean", "player": true, "default": true, "label": "Street and compass"},
-        {"key": "location.when", "type": "select", "player": true, "default": "vehicle", "label": "When", "options": [{"value": "vehicle", "label": "In vehicles"}, {"value": "always", "label": "Also on foot"}]},
+        {"key": "location.when", "type": "select", "player": true, "default": "always", "label": "When", "options": [{"value": "vehicle", "label": "In vehicles"}, {"value": "always", "label": "Also on foot"}]},
         {"key": "show.street", "type": "boolean", "player": true, "default": true, "label": "Street and area"},
         {"key": "location.crossing", "type": "boolean", "player": true, "default": true, "label": "Crossing street"},
+        {"key": "location.background", "type": "number", "player": true, "default": 0, "min": 0, "max": 100, "step": 5, "unit": "%", "integer": true, "label": "Darkness behind it"},
         {"key": "show.waypoint", "type": "boolean", "player": true, "default": true, "label": "Way to the waypoint"},
         {"key": "show.postal", "type": "boolean", "player": true, "default": true, "label": "Postal code", "help": "Shows when the server has a list."},
         {"key": "show.compass", "type": "boolean", "player": true, "default": true, "label": "Compass"},
-        {"key": "compass.style", "type": "select", "player": true, "default": "letter", "label": "Compass as", "options": [{"value": "letter", "label": "Letter"}, {"value": "degrees", "label": "Letter and degrees"}, {"value": "tape", "label": "Tape"}]},
+        {"key": "compass.style", "type": "select", "player": true, "default": "degrees", "label": "Compass as", "options": [{"value": "letter", "label": "Letter"}, {"value": "degrees", "label": "Letter and degrees"}, {"value": "tape", "label": "Tape"}]},
         {"key": "compass.follow", "type": "select", "player": true, "default": "body", "label": "Compass follows", "options": [{"value": "body", "label": "The player"}, {"value": "camera", "label": "The camera"}]}
       ]
     },
     {
       "label": "Minimap",
       "settings": [
-        {"key": "minimap.show", "type": "select", "player": true, "default": "vehicle", "label": "Show it", "options": [{"value": "always", "label": "Always"}, {"value": "vehicle", "label": "In vehicles"}, {"value": "never", "label": "Never"}]},
+        {"key": "minimap.show", "type": "select", "player": true, "default": "always", "label": "Show it", "options": [{"value": "always", "label": "Always"}, {"value": "vehicle", "label": "In vehicles"}, {"value": "never", "label": "Never"}]},
         {"key": "minimap.shape", "type": "select", "player": true, "default": "rect", "label": "Shape", "options": [{"value": "rect", "label": "Rectangle"}, {"value": "circle", "label": "Circle"}]},
         {"key": "minimap.north", "type": "boolean", "player": true, "default": false, "label": "North is always up"},
         {"key": "minimap.northMark", "type": "boolean", "player": true, "default": true, "label": "Mark for the north"},
@@ -117,9 +118,9 @@
         {"key": "status.show", "type": "boolean", "player": true, "default": true, "label": "Show the status icons"},
         {"key": "status.style", "type": "select", "player": true, "default": "ring", "label": "Style", "options": [{"value": "ring", "label": "Ring"}, {"value": "dots", "label": "Dots"}, {"value": "fill", "label": "Fill"}, {"value": "square", "label": "Square"}, {"value": "hexagon", "label": "Hexagon"}, {"value": "bar", "label": "Bar"}]},
         {"key": "status.direction", "type": "select", "player": true, "default": "row", "label": "Direction", "options": [{"value": "row", "label": "Side by side"}, {"value": "column", "label": "Stacked"}]},
-        {"key": "status.gap", "type": "number", "player": true, "default": 0.625, "min": 0, "max": 2, "step": 0.125, "unit": "rem", "label": "Space between icons"},
+        {"key": "status.gap", "type": "number", "player": true, "default": 0.5, "min": 0, "max": 2, "step": 0.125, "unit": "rem", "label": "Space between icons"},
         {"key": "status.values", "type": "boolean", "player": true, "default": false, "label": "Numbers"},
-        {"key": "status.backdrop", "type": "boolean", "player": true, "default": true, "label": "Dark backdrop", "help": "Keeps the icons readable over bright scenes."},
+        {"key": "status.backdrop", "type": "boolean", "player": true, "default": false, "label": "Dark backdrop", "help": "Keeps the icons readable over bright scenes."},
         {"key": "status.colour", "type": "colour", "player": true, "default": "#0a0b0e", "label": "Backdrop colour"},
         {"key": "status.opacity", "type": "number", "player": true, "default": 52, "min": 0, "max": 100, "step": 1, "unit": "%", "integer": true, "label": "Backdrop opacity"}
       ]
@@ -128,11 +129,11 @@
       "label": "When an icon shows",
       "settings": [
         {"key": "items.health.show", "type": "select", "player": true, "default": "always", "label": "Health", "options": [{"value": "always", "label": "Always"}, {"value": "auto", "label": "When hurt"}, {"value": "never", "label": "Never"}]},
-        {"key": "items.armour.show", "type": "select", "player": true, "default": "auto", "label": "Armour", "options": [{"value": "always", "label": "Always"}, {"value": "auto", "label": "When worn"}, {"value": "never", "label": "Never"}]},
+        {"key": "items.armour.show", "type": "select", "player": true, "default": "always", "label": "Armour", "options": [{"value": "always", "label": "Always"}, {"value": "auto", "label": "When worn"}, {"value": "never", "label": "Never"}]},
         {"key": "items.hunger.show", "type": "select", "player": true, "default": "always", "label": "Food", "options": [{"value": "always", "label": "Always"}, {"value": "auto", "label": "When low"}, {"value": "never", "label": "Never"}]},
         {"key": "items.thirst.show", "type": "select", "player": true, "default": "always", "label": "Water", "options": [{"value": "always", "label": "Always"}, {"value": "auto", "label": "When low"}, {"value": "never", "label": "Never"}]},
-        {"key": "items.stamina.show", "type": "select", "player": true, "default": "auto", "label": "Stamina", "options": [{"value": "always", "label": "Always"}, {"value": "auto", "label": "When used"}, {"value": "never", "label": "Never"}]},
-        {"key": "items.air.show", "type": "select", "player": true, "default": "auto", "label": "Air", "options": [{"value": "always", "label": "Always"}, {"value": "auto", "label": "Under water"}, {"value": "never", "label": "Never"}]},
+        {"key": "items.stamina.show", "type": "select", "player": true, "default": "always", "label": "Stamina", "options": [{"value": "always", "label": "Always"}, {"value": "auto", "label": "When used"}, {"value": "never", "label": "Never"}]},
+        {"key": "items.air.show", "type": "select", "player": true, "default": "always", "label": "Air", "options": [{"value": "always", "label": "Always"}, {"value": "auto", "label": "Under water"}, {"value": "never", "label": "Never"}]},
         {"key": "items.stress.show", "type": "select", "player": true, "default": "always", "label": "Stress", "options": [{"value": "always", "label": "Always"}, {"value": "auto", "label": "When stressed"}, {"value": "never", "label": "Never"}]},
         {"key": "items.voice.show", "type": "select", "player": true, "default": "always", "label": "Voice", "options": [{"value": "always", "label": "Always"}, {"value": "auto", "label": "While talking"}, {"value": "never", "label": "Never"}]},
         {"key": "items.radio.show", "type": "select", "player": true, "default": "always", "label": "Radio", "options": [{"value": "always", "label": "In a channel"}, {"value": "auto", "label": "While talking"}, {"value": "never", "label": "Never"}]},
@@ -161,13 +162,13 @@
     {
       "label": "Places",
       "settings": [
-        {"key": "info.place", "type": "place", "player": true, "default": "tr 98.5 2.5 1", "label": "Info"},
-        {"key": "vehicle.place", "type": "place", "player": true, "default": "br 98.5 97.5 1", "label": "Speedometer"},
-        {"key": "weapon.place", "type": "place", "player": true, "auto": true, "default": "", "label": "Weapon"},
-        {"key": "minimap.place", "type": "place", "player": true, "default": "bl 1.5 97.5 1", "label": "Minimap"},
+        {"key": "info.place", "type": "place", "player": true, "default": "tr 98.49 2.5 1", "label": "Info"},
+        {"key": "vehicle.place", "type": "place", "player": true, "default": "br 98.54 97.5 1.04", "label": "Speedometer"},
+        {"key": "weapon.place", "type": "place", "player": true, "auto": true, "default": "tr 98.54 21.94 1", "label": "Weapon"},
+        {"key": "minimap.place", "type": "place", "player": true, "default": "bl 1.51 97.49 1.19", "label": "Minimap"},
         {"key": "location.place", "type": "place", "player": true, "auto": true, "default": "", "label": "Street"},
         {"key": "compass.place", "type": "place", "player": true, "default": "tc 50 2.5 1", "label": "Compass tape"},
-        {"key": "status.place", "type": "place", "player": true, "default": "bc 50 97.5 1", "label": "Status icons"}
+        {"key": "status.place", "type": "place", "player": true, "default": "bc 49.68 97.59 1.02", "label": "Status icons"}
       ]
     },
     {

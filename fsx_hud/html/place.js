@@ -43,4 +43,13 @@ export function stack(el, other) {
   });
 }
 
+/** How far `box` moves down to stay clear of `above`, which has grown into it.
+    0 when they are apart, side by side, or `box` starts in its upper half. */
+export function clearBy(box, above, gap) {
+  if (!(above.width > 0) || !(box.width > 0)) return 0;
+  if (box.left >= above.right || box.right <= above.left) return 0;
+  const middle = (above.top + above.bottom) / 2;
+  return box.top <= middle ? 0 : Math.max(0, Math.round(above.bottom + gap - box.top));
+}
+
 export const scaleOf = (place) => parsePlace(place)?.scale ?? 1;

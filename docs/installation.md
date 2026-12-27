@@ -14,7 +14,7 @@
 
 | You need | |
 |---|---|
-| [FSX Core](https://github.com/fsx-framework/fsx-core) | 1.0 or newer |
+| [FSX Core](https://github.com/fsx-framework/fsx-core) | 1.0 or newer, with the modules `identity`, `groups` and `status` |
 | [fsx_lib](https://github.com/fsx-framework/fsx-lib) | 0.1.0 or newer |
 | FXServer | The build FSX Core needs, with OneSync enabled |
 

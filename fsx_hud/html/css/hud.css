@@ -138,6 +138,9 @@ svg.icon .solid { fill: currentColor; }
   gap: 0.625rem;
 }
 
+.place { text-shadow: 0 0 0.125rem rgb(0 0 0 / 0.95), 0 0.0625rem 0.25rem rgb(0 0 0 / 0.85); }
+.place.panel { padding: 0.1875rem 0.625rem; border-radius: 0.5rem; background: rgb(8 9 12 / var(--dark)); }
+
 /* the map is at the top of the screen */
 .place.under {
   top: calc(100vh - var(--place-floor, 0vh) + 0.625rem);
@@ -165,13 +168,13 @@ svg.icon .solid { fill: currentColor; }
 }
 
 .zone {
-  color: var(--fsx-color-text-muted);
+  color: var(--fsx-gray-200);
   font-size: var(--fsx-text-xs);
 }
 
 /* street, way and postal code under it */
 .near { display: flex; gap: 0.625rem; min-width: 0; }
-.near > span { flex: none; color: var(--fsx-color-text-muted); font-size: var(--fsx-text-xs); }
+.near > span { flex: none; color: var(--fsx-gray-200); font-size: var(--fsx-text-xs); }
 .near > .zone { flex: 0 1 auto; }
 
 /* ------------------------------------------------------------ compass tape */

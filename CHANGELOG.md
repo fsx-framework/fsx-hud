@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.2.0
+
+- **New default look:** the minimap, the street, armour, stamina and air always show, with the date, the compass in degrees and no backdrop behind the icons. Lines in `settings.cfg` and choices of players stay.
+- **Street:** easier to read, with a background if you want one: `location.background`.
+- **Weapon:** in a vehicle it shows the rounds in the magazine, not `0`. Stun guns, fire extinguishers and jerry cans no longer show rounds.
+- **Weapon panel:** no longer covers the money on low screens.
+- **Food icon:** filled with its colour, like the other status icons.
+- **Stopping:** `fsx_hud` cleans up on the player's side when it stops.
+
+For scripts, all in [Scripting](docs/scripting.md):
+
+- The HUD hides while a script sets `fsx:page` for a page over the whole screen.
+- The event `fsx:needHurts` comes when an empty need takes health.
+- `setWeapon` takes `rest`, for rounds in the bag.
+- The date can come from a time script, in `GlobalState['fsx:time']`.
+
 ## 0.1.1
 
 - The buttons of Edit Mode no longer cover each other: `Done` can be clicked everywhere.

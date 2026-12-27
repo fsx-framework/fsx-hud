@@ -87,6 +87,7 @@
 }
 
 .needs .glyph img { width: 100%; height: 100%; object-fit: contain; }
+.needs .glyph svg .tint,
 .needs .glyph svg .both { fill: currentColor; fill-opacity: 0.85; }
 .needs .glyph svg .stroke,
 .needs .glyph svg .both { stroke-width: 1.6; }

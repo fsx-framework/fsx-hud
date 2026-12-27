@@ -111,6 +111,7 @@ local function starve(id, now, dead)
     elseif now >= nextHit[id] then
         nextHit[id] = now + every
         local ped = PlayerPedId()
+        TriggerEvent('fsx:needHurts', id)
         SetEntityHealth(ped, math.max(0, GetEntityHealth(ped) - damage))
     end
 end

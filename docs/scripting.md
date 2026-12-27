@@ -72,6 +72,7 @@ exports.fsx_hud:setWeapon({ condition = 80 })
 | Field | |
 |---|---|
 | `condition` | 0 to 100 |
+| `rest` | Rounds beside the weapon, for a script that keeps them in the bag. They are added to those the game has in reserve |
 | `label` | A name in place of the usual one |
 | `picture` | A file of `html/weapons` without `.png`, or an address |
 
@@ -130,12 +131,31 @@ The core keeps the value. Items lower it with `status = { stress = -20 }`, see [
 
 The HUD waits while the player state `fsx:choosing` is `true`. fsx_characters sets it until the character is in the world.
 
+A script with a page over the whole screen sets `fsx:page` while it is open, and the HUD hides behind it:
+
+```lua
+LocalPlayer.state:set('fsx:page', true, false)  -- open
+LocalPlayer.state:set('fsx:page', nil, false)   -- closed, and when your script stops
+```
+
 The event `fsx_hud:visible` tells your own page when to hide too:
 
 ```lua
 AddEventHandler('fsx_hud:visible', function(on)
     SendNUIMessage({ type = 'visible', on = on })
 end)
+```
+
+The event `fsx:needHurts` comes each time an empty need takes health, with `'hunger'` or `'thirst'`:
+
+```lua
+AddEventHandler('fsx:needHurts', function(need) end)
+```
+
+The game itself knows no year after 2025. A server script that keeps the date writes it here, and the HUD shows it:
+
+```lua
+GlobalState['fsx:time'] = { date = { day = 26, month = 12, year = 2026 } }
 ```
 
 ## Parts of the game's own HUD

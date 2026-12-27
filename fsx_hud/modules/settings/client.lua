@@ -180,7 +180,7 @@ AddEventHandler('fsx_lib:layoutRects', function(resource, elements)
     end
 end)
 
-AddEventHandler('onClientResourceStop', function(name)
+AddEventHandler('onResourceStop', function(name)
     if name == RES then close() end
 end)
 

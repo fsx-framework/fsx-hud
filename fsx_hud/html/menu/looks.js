@@ -5,6 +5,12 @@
 
 const PACKAGE = 'fsx_hud';
 
+/** For the looks that show a thing only when it matters. */
+const QUIET = {
+  'show.date': false, 'compass.style': 'letter', 'location.when': 'vehicle', 'minimap.show': 'vehicle',
+  'items.armour.show': 'auto', 'items.stamina.show': 'auto', 'items.air.show': 'auto',
+};
+
 /**
  * Each look: its ID (the name is the text menu.look.<id>) and the settings
  * it changes. What a look does not name goes back to the server's own, as
@@ -13,20 +19,23 @@ const PACKAGE = 'fsx_hud';
 const LOOKS = [
   ['standard', {}],
   ['minimal', {
+    ...QUIET,
     'show.server': false, 'show.online': false, 'show.group': false, 'info.arrange': 'row', 'money.when': 'change', 'look.icons': false, 'look.opacity': 0, 'money.tint': false,
     'vehicle.style': 'digital', 'vehicle.panel': false, 'vehicle.lamps': false, 'weapon.panel': false, 'weapon.picture': false,
-    'status.style': 'bar', 'items.health.show': 'auto', 'items.hunger.show': 'auto', 'items.thirst.show': 'auto', 'items.stress.show': 'auto', 'items.voice.show': 'auto', 'items.radio.show': 'auto',
+    'status.style': 'bar', 'status.backdrop': true, 'items.health.show': 'auto', 'items.hunger.show': 'auto', 'items.thirst.show': 'auto', 'items.stress.show': 'auto', 'items.voice.show': 'auto', 'items.radio.show': 'auto',
   }],
   ['clean', {
+    ...QUIET,
     'info.arrange': 'column', 'look.opacity': 60, 'look.corners': 24, 'vehicle.style': 'ring', 'vehicle.panel': false, 'minimap.shape': 'circle',
     'status.style': 'fill', 'status.backdrop': false,
   }],
   ['race', {
+    ...QUIET,
     'show.info': false, 'vehicle.style': 'sport', 'vehicle.panel': false, 'hud.refresh': 'fast', 'compass.style': 'tape', 'compass.follow': 'camera',
-    'status.style': 'hexagon', 'items.health.show': 'auto', 'items.hunger.show': 'auto', 'items.thirst.show': 'auto', 'items.voice.show': 'auto',
+    'status.style': 'hexagon', 'status.backdrop': true, 'items.health.show': 'auto', 'items.hunger.show': 'auto', 'items.thirst.show': 'auto', 'items.voice.show': 'auto',
   }],
   ['full', {
-    'show.date': true, 'compass.style': 'degrees', 'location.when': 'always', 'minimap.show': 'always', 'vehicle.style': 'blocks', 'status.style': 'square', 'status.values': true,
+    'show.date': true, 'compass.style': 'degrees', 'location.when': 'always', 'minimap.show': 'always', 'vehicle.style': 'blocks', 'status.style': 'square', 'status.backdrop': true, 'status.values': true,
     'items.armour.show': 'always', 'items.stamina.show': 'always', 'items.air.show': 'always',
   }],
 ];

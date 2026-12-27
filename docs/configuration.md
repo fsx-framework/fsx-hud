@@ -2,7 +2,7 @@
 
 - [Change a setting](#change-a-setting)
 - [What players can change](#what-players-can-change): [one HUD for everyone](#one-hud-for-everyone), [your look for everyone](#your-look-for-everyone)
-- [Settings](#settings): [Screen](#screen), [Info](#info), [Money](#money), [Panels](#panels), [Vehicle](#vehicle), [Street and compass](#street-and-compass), [Minimap](#minimap), [Weapon](#weapon), [Status icons](#status-icons), [When an icon shows](#when-an-icon-shows), [Icon colours](#icon-colours), [Places](#places), [Places of single parts](#places-of-single-parts), [Parts of the package](#parts-of-the-package), [the game's own HUD](#the-games-own-hud), [Hunger and thirst](#hunger-and-thirst), [Stress](#stress), [Settings menu](#settings-menu), [Edit Mode](#edit-mode), [Commands and keys](#commands-and-keys)
+- [Settings](#settings): [Screen](#screen), [Info](#info), [Money](#money), [Panels](#panels), [Vehicle](#vehicle), [Street and compass](#street-and-compass), [Minimap](#minimap), [Weapon](#weapon), [Status icons](#status-icons), [When an icon shows](#when-an-icon-shows), [Icon colours](#icon-colours), [Places](#places), [Places of single parts](#places-of-single-parts), [Stretch](#stretch), [Parts of the package](#parts-of-the-package), [the game's own HUD](#the-games-own-hud), [Hunger and thirst](#hunger-and-thirst), [Stress](#stress), [Settings menu](#settings-menu), [Edit Mode](#edit-mode), [Commands and keys](#commands-and-keys)
 - [Speedometers](#speedometers)
 - [Status icon styles](#status-icon-styles)
 - [How a place is written](#how-a-place-is-written)
@@ -83,7 +83,7 @@ Players who chose something themselves keep it.
 | `show.id` | `true` | `true`, `false` | yes | Player ID |
 | `show.online` | `true` | `true`, `false` | yes | Players online |
 | `show.clock` | `true` | `true`, `false` | yes | Clock |
-| `show.date` | `false` | `true`, `false` | yes | Date |
+| `show.date` | `true` | `true`, `false` | yes | Date |
 | `show.job` | `true` | `true`, `false` | yes | Job and duty |
 | `show.group` | `true` | `true`, `false` | yes | A second group next to the job. It needs a [name in `config.lua`](#a-second-group) |
 | `info.arrange` | `lines` | `lines`, `row`, `column` | yes | Arrange it in |
@@ -146,20 +146,21 @@ Players who chose something themselves keep it.
 | Setting | Default | Values | Players | Meaning |
 |---|---|---|---|---|
 | `show.location` | `true` | `true`, `false` | yes | Street and compass |
-| `location.when` | `vehicle` | `vehicle`, `always` | yes | When |
+| `location.when` | `always` | `vehicle`, `always` | yes | When |
 | `show.street` | `true` | `true`, `false` | yes | Street and area |
 | `location.crossing` | `true` | `true`, `false` | yes | Crossing street |
+| `location.background` | `0` | 0–100 % | yes | Darkness behind it |
 | `show.waypoint` | `true` | `true`, `false` | yes | Way to the waypoint |
 | `show.postal` | `true` | `true`, `false` | yes | The nearest [postal code](#postal-codes) |
 | `show.compass` | `true` | `true`, `false` | yes | Compass |
-| `compass.style` | `letter` | `letter`, `degrees`, `tape` | yes | `letter` and `degrees` stand beside the street, `tape` is a part of its own |
+| `compass.style` | `degrees` | `letter`, `degrees`, `tape` | yes | `letter` and `degrees` stand beside the street, `tape` is a part of its own |
 | `compass.follow` | `body` | `body`, `camera` | yes | Compass follows |
 
 ### Minimap
 
 | Setting | Default | Values | Players | Meaning |
 |---|---|---|---|---|
-| `minimap.show` | `vehicle` | `always`, `vehicle`, `never` | yes | Show it |
+| `minimap.show` | `always` | `always`, `vehicle`, `never` | yes | Show it |
 | `minimap.shape` | `rect` | `rect`, `circle` | yes | Shape |
 | `minimap.north` | `false` | `true`, `false` | yes | North is always up |
 | `minimap.northMark` | `true` | `true`, `false` | yes | Mark for the north |
@@ -181,9 +182,9 @@ Players who chose something themselves keep it.
 | `status.show` | `true` | `true`, `false` | yes | Show the status icons |
 | `status.style` | `ring` | `ring`, `dots`, `fill`, `square`, `hexagon`, `bar` | yes | The [shape of the icons](#status-icon-styles) |
 | `status.direction` | `row` | `row`, `column` | yes | Direction |
-| `status.gap` | `0.625` | 0–2 rem | yes | Space between icons. 1 rem is 16 px on a 1080p screen |
+| `status.gap` | `0.5` | 0–2 rem | yes | Space between icons. 1 rem is 16 px on a 1080p screen |
 | `status.values` | `false` | `true`, `false` | yes | Numbers |
-| `status.backdrop` | `true` | `true`, `false` | yes | Dark backdrop. Keeps the icons readable over bright scenes |
+| `status.backdrop` | `false` | `true`, `false` | yes | Dark backdrop. Keeps the icons readable over bright scenes |
 | `status.colour` | `#0a0b0e` | `#rrggbb` | yes | Backdrop colour |
 | `status.opacity` | `52` | 0–100 % | yes | Backdrop opacity |
 
@@ -192,11 +193,11 @@ Players who chose something themselves keep it.
 | Setting | Default | Values | Players | Meaning |
 |---|---|---|---|---|
 | `items.health.show` | `always` | `always`, `auto`, `never` | yes | Health. `auto`: when hurt |
-| `items.armour.show` | `auto` | `always`, `auto`, `never` | yes | Armour. `auto`: when worn |
+| `items.armour.show` | `always` | `always`, `auto`, `never` | yes | Armour. `auto`: when worn |
 | `items.hunger.show` | `always` | `always`, `auto`, `never` | yes | Food. `auto`: when low |
 | `items.thirst.show` | `always` | `always`, `auto`, `never` | yes | Water. `auto`: when low |
-| `items.stamina.show` | `auto` | `always`, `auto`, `never` | yes | Stamina. `auto`: when used |
-| `items.air.show` | `auto` | `always`, `auto`, `never` | yes | Air. `auto`: under water |
+| `items.stamina.show` | `always` | `always`, `auto`, `never` | yes | Stamina. `auto`: when used |
+| `items.air.show` | `always` | `always`, `auto`, `never` | yes | Air. `auto`: under water |
 | `items.stress.show` | `always` | `always`, `auto`, `never` | yes | Stress. `auto`: when stressed |
 | `items.voice.show` | `always` | `always`, `auto`, `never` | yes | Voice. `auto`: while talking |
 | `items.radio.show` | `always` | `always`, `auto`, `never` | yes | Radio. `always`: while in a channel. `auto`: while talking on it |
@@ -225,13 +226,13 @@ Players who chose something themselves keep it.
 
 | Setting | Default | Values | Players | Meaning |
 |---|---|---|---|---|
-| `info.place` | `tr 98.5 2.5 1` | a [place](#how-a-place-is-written) | yes | Info |
-| `vehicle.place` | `br 98.5 97.5 1` | a [place](#how-a-place-is-written) | yes | Speedometer |
-| `weapon.place` | empty | a [place](#how-a-place-is-written) or empty | yes | Empty: above the speedometer |
-| `minimap.place` | `bl 1.5 97.5 1` | a [place](#how-a-place-is-written) | yes | Minimap |
+| `info.place` | `tr 98.49 2.5 1` | a [place](#how-a-place-is-written) | yes | Info |
+| `vehicle.place` | `br 98.54 97.5 1.04` | a [place](#how-a-place-is-written) | yes | Speedometer |
+| `weapon.place` | `tr 98.54 21.94 1` | a [place](#how-a-place-is-written) or empty | yes | Empty: above the speedometer |
+| `minimap.place` | `bl 1.51 97.49 1.19` | a [place](#how-a-place-is-written) | yes | Minimap |
 | `location.place` | empty | a [place](#how-a-place-is-written) or empty | yes | Street and compass. Empty: above the minimap |
 | `compass.place` | `tc 50 2.5 1` | a [place](#how-a-place-is-written) | yes | Compass tape |
-| `status.place` | `bc 50 97.5 1` | a [place](#how-a-place-is-written) | yes | Status icons |
+| `status.place` | `bc 49.68 97.59 1.02` | a [place](#how-a-place-is-written) | yes | Status icons |
 
 ### Places of single parts
 

@@ -110,9 +110,12 @@ end)
 --- loaded the character by then.
 function Hud.choosing() return LocalPlayer.state['fsx:choosing'] == true end
 
+--- A script shows a page over the whole screen.
+local function page() return LocalPlayer.state['fsx:page'] == true end
+
 --- That, the pause menu, a black screen or the flight to another character.
 local function busy()
-    return Hud.choosing() or Hud.yes(IsPauseMenuActive()) or Hud.yes(IsScreenFadedOut()) or Hud.yes(IsPlayerSwitchInProgress())
+    return Hud.choosing() or page() or Hud.yes(IsPauseMenuActive()) or Hud.yes(IsScreenFadedOut()) or Hud.yes(IsPlayerSwitchInProgress())
 end
 
 local generation = 0
@@ -168,7 +171,7 @@ AddEventHandler('onClientResourceStart', function(name)
     if name == RES and FSX.client.isLoaded() then Hud.load() end
 end)
 
-AddEventHandler('onClientResourceStop', function(name)
+AddEventHandler('onResourceStop', function(name)
     if name == RES then return Hud.unload() end
     Hud.hide('resource ' .. name, false) -- its wish goes with it
 end)

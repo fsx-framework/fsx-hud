@@ -55,13 +55,19 @@ AddStateBagChangeHandler('fsx_hud:server', 'global', function()
     SetTimeout(0, Info.server)
 end)
 
+--- The date a time script gives, or the game's own.
+local function today()
+    local shared = GlobalState['fsx:time']
+    local d = type(shared) == 'table' and shared.date
+    if type(d) == 'table' and math.tointeger(d.day) and math.tointeger(d.month) and math.tointeger(d.year) then return d.day, d.month, d.year end
+    return GetClockDayOfMonth(), GetClockMonth() + 1, GetClockYear()
+end
+
 --- The game's time and date, sent when the minute changes.
 function Info.clock()
     if Config.info.clock ~= 'game' then return end
-    Hud.sendChanged({
-        type = 'clock', hours = GetClockHours(), minutes = GetClockMinutes(),
-        day = GetClockDayOfMonth(), month = GetClockMonth() + 1, year = GetClockYear(),
-    })
+    local day, month, year = today()
+    Hud.sendChanged({ type = 'clock', hours = GetClockHours(), minutes = GetClockMinutes(), day = day, month = month, year = year })
 end
 
 --- The place of each field that left the block.

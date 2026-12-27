@@ -16,7 +16,7 @@
 // Text goes in with textContent only.
 
 import { glide } from 'fsx-lib/layout.js';
-import { put, scaleOf, stack } from '../place.js';
+import { clearBy, put, scaleOf, stack } from '../place.js';
 import { glyphOf } from './glyphs.js';
 import {
   ARRANGE, clockText, dateText, formatMoney, jobLine, lookProperties, MONEY, moneyChange, PILLS, readDial, readInfo, readMap, readPlace, readSettings, readStatus, readWeapon, roadText, tapeMarks, tapeShift,
@@ -236,8 +236,16 @@ function renderWeapon() {
 
 /** The weapon without a place of its own stays on top of the speedometer. */
 function settleWeapon() {
-  if (!places.weapon && !$('weapon').hidden) stack($('weapon'), $('vehicle'));
+  const el = $('weapon');
+  el.style.marginTop = '';
+  if (el.hidden) return;
+  if (!places.weapon) return stack(el, $('vehicle'));
+  // on a low screen, or with more rows, the panels at the top reach it
+  if (editing || String(places.weapon).charAt(0) !== 't') return;
+  const by = clearBy(el.getBoundingClientRect(), $('info').getBoundingClientRect(), window.innerHeight * 0.012);
+  if (by) el.style.marginTop = `${by}px`;
 }
+new ResizeObserver(settleWeapon).observe($('info'));
 new ResizeObserver(settleWeapon).observe($('vehicle'));
 new ResizeObserver(settleWeapon).observe($('weapon'));
 window.addEventListener('resize', settleWeapon);
@@ -266,6 +274,8 @@ function setLook(m) {
   $('hud').classList.toggle('no-icons', !settings.icons);
   for (const id of PILLS) pills[id].el.classList.toggle('tint', settings.tint);
   $('weapon').classList.toggle('panel', settings.weaponPanel);
+  $('place').classList.toggle('panel', settings.placeDark > 0);
+  $('place').style.setProperty('--dark', settings.placeDark / 100);
   vehicle.setLook(readDial(m.dial).colour);
 }
 
@@ -350,6 +360,7 @@ export function setEditing(open) {
   editing = open;
   $('map').hidden = !map.rect || (!map.shown && !editing);
   renderAll();
+  settleWeapon();
 }
 
 /** The size of everything changed. */

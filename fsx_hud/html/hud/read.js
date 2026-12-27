@@ -259,6 +259,7 @@ export function readSettings(raw) {
   out.dateOrder = ['dmy', 'mdy', 'ymd'].includes(raw?.dateOrder) ? raw.dateOrder : 'dmy';
   out.infoWhen = raw?.infoWhen === 'key' ? 'key' : 'always';
   out.moneyWhen = raw?.moneyWhen === 'change' ? 'change' : 'always';
+  out.placeDark = int(raw?.placeDark, 0, 100) ?? 0;
   out.compassStyle = ['degrees', 'tape'].includes(raw?.compassStyle) ? raw.compassStyle : 'letter';
   out.altitude = raw?.altitude === 'ft' ? 'ft' : 'm';
   out.lowFuel = int(raw?.lowFuel, 0, 100) ?? 15;

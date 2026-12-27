@@ -178,7 +178,7 @@ function HudMath.settings(config)
         weaponPanel = w.panel == true, weaponPicture = w.picture == true, weaponCondition = w.condition == true,
         cents = config.money.cents == true, tint = config.money.tint == true, moneyWhen = config.money.when, moneyChange = config.money.change == true,
         icons = config.look.icons == true, arrange = i.arrange, hours = i.hours, dateOrder = i.date, infoWhen = i.when,
-        compassStyle = config.compass.style, crossing = config.location.crossing == true,
+        compassStyle = config.compass.style, crossing = config.location.crossing == true, placeDark = config.location.background,
     }
     for _, k in ipairs(HudMath.ELEMENTS) do out[k] = config.show[k] == true end
     return out
